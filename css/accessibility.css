@@ -1,0 +1,180 @@
+/* ==========================================================================
+   Accessibility toolbar — self-contained, no external requests
+   ========================================================================== */
+
+.a11y-toggle {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 9998;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gold-gradient, #c9a24a);
+  color: #2c2313;
+  box-shadow: 0 6px 18px rgba(66, 62, 56, 0.28);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.a11y-toggle:hover,
+.a11y-toggle:focus-visible {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.a11y-toggle:focus-visible {
+  outline: 2px solid #2c2313;
+  outline-offset: 3px;
+}
+
+.a11y-toggle svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+.a11y-panel {
+  position: fixed;
+  left: 1rem;
+  bottom: 4.5rem;
+  z-index: 9999;
+  width: min(280px, calc(100vw - 2rem));
+  background: #fdfbf6;
+  border: 1px solid rgba(201, 162, 74, 0.35);
+  border-radius: 16px;
+  box-shadow: 0 14px 40px rgba(66, 62, 56, 0.22);
+  padding: 0.9rem;
+  direction: rtl;
+  text-align: right;
+  font-family: 'Assistant', sans-serif;
+  transform: translateY(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.a11y-panel.is-open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.a11y-panel-title {
+  font-family: 'Heebo', sans-serif;
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  color: #423e38;
+  margin: 0 0 0.7rem;
+  padding: 0 0.2rem;
+}
+
+.a11y-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  margin-bottom: 0.35rem;
+  border: 1px solid rgba(201, 162, 74, 0.25);
+  border-radius: 10px;
+  background: #fff;
+  color: #423e38;
+  font-family: 'Assistant', sans-serif;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.a11y-item:last-child { margin-bottom: 0; }
+
+.a11y-item:hover,
+.a11y-item:focus-visible {
+  border-color: #c9a24a;
+  background: #f6efe2;
+}
+
+.a11y-item:focus-visible {
+  outline: 2px solid #c9a24a;
+  outline-offset: 2px;
+}
+
+.a11y-item[aria-pressed="true"] {
+  background: linear-gradient(120deg, #f3e0ad 0%, #d8b675 40%, #b8923e 70%, #f3e0ad 100%);
+  border-color: transparent;
+  color: #2c2313;
+  font-weight: 500;
+}
+
+.a11y-item .a11y-icon {
+  width: 18px;
+  text-align: center;
+  flex-shrink: 0;
+  font-size: 1rem;
+}
+
+.a11y-item-reset {
+  justify-content: center;
+  color: #a83c2e;
+  border-color: rgba(168, 60, 46, 0.3);
+}
+.a11y-item-reset:hover,
+.a11y-item-reset:focus-visible {
+  background: rgba(168, 60, 46, 0.08);
+  border-color: #a83c2e;
+}
+
+/* ---------- Applied states ---------- */
+
+html.a11y-contrast {
+  background: #000 !important;
+}
+html.a11y-contrast body {
+  background: #000 !important;
+  color: #ffe08a !important;
+}
+html.a11y-contrast a { color: #ffe08a !important; }
+html.a11y-contrast .link-btn,
+html.a11y-contrast .social-btn,
+html.a11y-contrast .video-frame,
+html.a11y-contrast .a11y-panel {
+  background: #111 !important;
+  border-color: #ffe08a !important;
+  color: #ffe08a !important;
+}
+html.a11y-contrast .link-icon,
+html.a11y-contrast .link-title,
+html.a11y-contrast .link-sub,
+html.a11y-contrast .section-title,
+html.a11y-contrast .profile-name,
+html.a11y-contrast .profile-bio,
+html.a11y-contrast .site-footer,
+html.a11y-contrast .legal-page h2,
+html.a11y-contrast .legal-page p {
+  color: #ffe08a !important;
+}
+html.a11y-contrast .link-btn.featured {
+  background: #1a1204 !important;
+}
+html.a11y-contrast img { filter: grayscale(100%) contrast(1.1); }
+
+html.a11y-grayscale body { filter: grayscale(100%); }
+
+html.a11y-highlight-links a,
+html.a11y-highlight-links .link-btn,
+html.a11y-highlight-links .social-btn {
+  outline: 2px dashed #c9a24a !important;
+  outline-offset: 2px;
+  text-decoration: underline;
+}
+
+@media (max-width: 380px) {
+  .a11y-toggle { width: 46px; height: 46px; }
+  .a11y-toggle svg { width: 22px; height: 22px; }
+}

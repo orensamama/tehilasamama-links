@@ -1,0 +1,354 @@
+/* ==========================================================================
+   Tehila Samama — Link in Bio
+   Brand palette & typography match the official site (Tehila_Samama project)
+   ========================================================================== */
+
+:root {
+  --gold:          #c9a24a;
+  --gold-light:    #ecd48f;
+  --gold-dim:      rgba(201, 162, 74, 0.35);
+  --gold-1:        #f3e0ad;
+  --gold-2:        #d8b675;
+  --gold-3:        #b8923e;
+  --gold-gradient: linear-gradient(120deg, var(--gold-1) 0%, var(--gold-2) 40%, var(--gold-3) 70%, var(--gold-1) 100%);
+
+  --cream:         #fdfbf6;
+  --cream-dark:    #f6efe2;
+
+  --brown-deep:    #423e38;
+  --brown-mid:     #6b6459;
+  --brown-light:   #a89f8f;
+
+  --radius: 16px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--cream);
+  background-image:
+    radial-gradient(circle at 20% 0%, var(--cream-dark) 0%, transparent 55%),
+    radial-gradient(circle at 85% 100%, var(--cream-dark) 0%, transparent 50%);
+  color: var(--brown-deep);
+  font-family: 'Assistant', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  direction: rtl;
+  text-align: center;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; text-decoration: none; }
+
+.wrap {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+}
+
+/* ---------- Profile header ---------- */
+
+.profile-logo {
+  width: clamp(6.5rem, 30vw, 8rem);
+  margin: 0 auto 1.1rem;
+}
+
+.profile-photo {
+  width: clamp(7rem, 32vw, 9rem);
+  height: clamp(7rem, 32vw, 9rem);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  margin: 0 auto 1.3rem;
+  border: 3px solid var(--gold);
+  box-shadow: 0 8px 28px rgba(66, 62, 56, 0.18);
+}
+
+.profile-name {
+  font-family: 'Noto Serif Hebrew', serif;
+  font-weight: 300;
+  font-size: clamp(1.6rem, 6vw, 2rem);
+  letter-spacing: 0.02em;
+  color: var(--brown-deep);
+  margin: 0 0 0.4rem;
+}
+
+.profile-bio {
+  font-family: 'Assistant', sans-serif;
+  font-size: 0.98rem;
+  color: var(--brown-mid);
+  max-width: 34ch;
+  margin: 0 auto 1.6rem;
+}
+
+.profile-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0 auto 1.6rem;
+}
+.profile-ornament .line {
+  width: 2.2rem;
+  height: 1px;
+  background: var(--gold-dim);
+}
+.profile-ornament .diamond {
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: var(--gold);
+}
+
+/* ---------- Social row ---------- */
+
+.social-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-bottom: 2rem;
+}
+
+.social-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--gold-dim);
+  background: var(--cream);
+  color: var(--brown-deep);
+  font-size: 1.05rem;
+  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease), background 0.25s var(--ease);
+}
+
+.social-btn:hover,
+.social-btn:focus-visible {
+  border-color: var(--gold);
+  color: var(--gold-3);
+  transform: translateY(-2px);
+  background: var(--cream-dark);
+}
+
+.social-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Link buttons ---------- */
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 2.2rem;
+}
+
+.link-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.95rem 1.2rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--gold-dim);
+  background: var(--cream);
+  box-shadow: 0 2px 10px rgba(66, 62, 56, 0.06);
+  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s var(--ease);
+  text-align: right;
+}
+
+.link-btn:hover,
+.link-btn:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+  box-shadow: 0 8px 20px rgba(66, 62, 56, 0.12);
+  background: var(--cream-dark);
+}
+
+.link-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.link-btn.featured {
+  background: var(--gold-gradient);
+  border-color: transparent;
+  color: #2c2313;
+}
+.link-btn.featured:hover,
+.link-btn.featured:focus-visible {
+  background: var(--gold-gradient);
+  filter: brightness(1.04);
+}
+.link-btn.featured .link-icon { color: #2c2313; }
+.link-btn.featured .link-sub { color: rgba(44, 35, 19, 0.7); }
+
+.link-icon {
+  flex-shrink: 0;
+  width: 2rem;
+  text-align: center;
+  font-size: 1.2rem;
+  color: var(--gold-3);
+}
+
+.link-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  flex: 1;
+}
+
+.link-title {
+  font-family: 'Heebo', sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.link-sub {
+  font-family: 'Assistant', sans-serif;
+  font-size: 0.82rem;
+  color: var(--brown-light);
+}
+
+.link-badge {
+  font-family: 'Heebo', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(44, 35, 19, 0.12);
+  flex-shrink: 0;
+}
+
+/* ---------- Section title ---------- */
+
+.section-title {
+  font-family: 'Heebo', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: var(--gold-3);
+  text-transform: uppercase;
+  margin: 0 0 1rem;
+}
+
+/* ---------- Video embed ---------- */
+
+.video-section {
+  margin-bottom: 2.4rem;
+}
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--gold-dim);
+  box-shadow: 0 8px 24px rgba(66, 62, 56, 0.12);
+  background: var(--brown-deep);
+}
+
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--gold-dim);
+  font-size: 0.82rem;
+  color: var(--brown-light);
+}
+
+.site-footer a {
+  color: var(--brown-mid);
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--gold-3);
+  border-color: var(--gold-3);
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.6rem;
+}
+
+/* ---------- Accessibility / legal page ---------- */
+
+.legal-page .wrap {
+  max-width: 680px;
+  text-align: right;
+}
+
+.legal-page h1 {
+  font-family: 'Noto Serif Hebrew', serif;
+  font-weight: 300;
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
+  color: var(--brown-deep);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.legal-page h2 {
+  font-family: 'Heebo', sans-serif;
+  font-weight: 500;
+  font-size: 1.15rem;
+  color: var(--gold-3);
+  margin: 2rem 0 0.8rem;
+}
+
+.legal-page p {
+  color: var(--brown-mid);
+  margin: 0 0 0.9rem;
+}
+
+.legal-page a { color: var(--gold-3); border-bottom: 1px solid var(--gold-dim); }
+.legal-page a:hover, .legal-page a:focus-visible { color: var(--brown-deep); border-color: var(--gold); }
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+  font-family: 'Heebo', sans-serif;
+  font-size: 0.9rem;
+  color: var(--brown-mid);
+}
+.back-link:hover, .back-link:focus-visible { color: var(--gold-3); }
+
+/* ---------- Utility ---------- */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (min-width: 600px) {
+  .wrap { padding-top: 3.5rem; }
+}
