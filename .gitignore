@@ -3,3 +3,6 @@ node_modules/
 assets_src/
 *.log
 .DS_Store
+
+.vercel
+.env*
