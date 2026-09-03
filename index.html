@@ -63,15 +63,34 @@
 
   <h2 class="section-title">מוזיקה</h2>
   <div class="links">
-    <a class="link-btn featured" href="https://orcd.co/pashutmitgagat" target="_blank" rel="noopener">
+    <div class="link-btn featured player-card">
+      <button class="player-toggle" type="button" aria-label="הפעלת מחרוזת אלול" aria-pressed="false">
+        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7-11-7Z"/></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+      </button>
+      <span class="link-text">
+        <span class="link-title">מחרוזת אלול</span>
+        <span class="link-sub player-status">שיר חדש לחודש אלול · לחיצה להשמעה</span>
+      </span>
+      <span class="link-badge">חדש</span>
+      <a class="player-external" href="https://orcd.co/machrozetelul" target="_blank" rel="noopener" aria-label="האזנה בספוטיפיי, אפל מיוזיק ובכל הפלטפורמות">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <div class="player-progress" aria-hidden="true"><div class="player-progress-fill"></div></div>
+      <audio preload="none">
+        <source src="assets/audio/machrozet-elul.m4a" type="audio/mp4">
+        הדפדפן שלך אינו תומך בהשמעת אודיו. ניתן להאזין דרך
+        <a href="https://orcd.co/machrozetelul">הקישור החכם</a>.
+      </audio>
+    </div>
+    <a class="link-btn" href="https://orcd.co/pashutmitgagat" target="_blank" rel="noopener">
       <span class="link-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
       </span>
       <span class="link-text">
         <span class="link-title">פשוט מתגעגעת</span>
-        <span class="link-sub">סינגל חדש · Spotify, Apple Music ועוד</span>
+        <span class="link-sub">סינגל · Spotify, Apple Music ועוד</span>
       </span>
-      <span class="link-badge">חדש</span>
     </a>
     <a class="link-btn" href="https://orcd.co/tehilahamalach" target="_blank" rel="noopener">
       <span class="link-icon" aria-hidden="true">
@@ -97,8 +116,8 @@
   <div class="video-section">
     <div class="video-frame">
       <iframe
-        src="https://www.youtube-nocookie.com/embed/aC6OQkGaVqU"
-        title="תהילה סממה - פשוט מתגעגעת"
+        src="https://www.youtube-nocookie.com/embed/D1nAxrkSYdE"
+        title="תהילה סממה - מחרוזת אלול"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowfullscreen
         loading="lazy"></iframe>
@@ -129,6 +148,7 @@
 
 </main>
 
+<script src="js/player.js" defer></script>
 <script src="js/accessibility.js" defer></script>
 </body>
 </html>

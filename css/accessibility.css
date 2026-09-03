@@ -162,6 +162,18 @@ html.a11y-contrast .legal-page p {
 html.a11y-contrast .link-btn.featured {
   background: #1a1204 !important;
 }
+html.a11y-contrast .player-toggle,
+html.a11y-contrast .player-external {
+  background: rgba(255, 224, 138, 0.18) !important;
+  color: #ffe08a !important;
+  border-color: #ffe08a !important;
+}
+html.a11y-contrast .player-progress {
+  background: rgba(255, 224, 138, 0.25) !important;
+}
+html.a11y-contrast .player-progress-fill {
+  background: #ffe08a !important;
+}
 html.a11y-contrast img { filter: grayscale(100%) contrast(1.1); }
 
 html.a11y-grayscale body { filter: grayscale(100%); }

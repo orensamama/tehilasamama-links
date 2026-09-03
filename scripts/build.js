@@ -6,8 +6,10 @@ const required = [
   'accessibility.html',
   'css/style.css',
   'js/accessibility.js',
+  'js/player.js',
   'assets/logo.png',
   'assets/profile.jpg',
+  'assets/audio/machrozet-elul.m4a',
 ];
 
 let ok = true;
