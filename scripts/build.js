@@ -9,6 +9,7 @@ const required = [
   'js/player.js',
   'assets/logo.png',
   'assets/profile.jpg',
+  'assets/audio/hasuf.m4a',
   'assets/audio/machrozet-elul.m4a',
 ];
 
